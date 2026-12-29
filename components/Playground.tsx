@@ -2,7 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { chunks, search, tokenize } from "@/lib/retrieval";
+import { chunks, compose, search, tokenize } from "@/lib/retrieval";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
@@ -35,7 +35,6 @@ function spotlight(e: React.PointerEvent<HTMLDivElement>) {
   e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
 }
 
-const fallback = "I don't have that in my notes. Ask Om directly at ombansal221@gmail.com.";
 
 export function Playground() {
   const [input, setInput] = useState("");
@@ -47,8 +46,9 @@ export function Playground() {
   const timers = useRef<number[]>([]);
   const panel = useRef<HTMLDivElement>(null);
   const asked = useRef(false);
+  const topic = useRef<string | undefined>(undefined);
 
-  const answer = results[0]?.chunk.text ?? fallback;
+  const answer = compose(results);
   const done = step >= nodes.length - 1;
 
   const stop = () => {
@@ -64,9 +64,10 @@ export function Playground() {
     stop();
     asked.current = true;
     const start = performance.now();
-    const found = search(q);
+    const found = search(q, topic.current);
+    topic.current = found[0]?.chunk.topic ?? topic.current;
     setTook(performance.now() - start);
-    const text = found[0]?.chunk.text ?? fallback;
+    const text = compose(found);
     setQuery(q);
     setResults(found);
     setTyped("");
@@ -194,7 +195,7 @@ export function Playground() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 aria-label="Ask about Om"
-                placeholder="Ask about skills, projects, availability…"
+                placeholder="Ask anything from my resume…"
                 className="min-w-0 flex-1 bg-transparent px-4 py-3 text-base outline-none placeholder:text-white/30"
               />
               <button type="submit" aria-label="Ask" className="cursor-pointer bg-flame px-4">

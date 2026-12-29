@@ -97,6 +97,15 @@ body {
   mask-image: radial-gradient(ellipse at 50% 30%, black, transparent 75%);
 }
 
+/* Soft glow that follows the pointer across a panel */
+.spotlight {
+  background-image: radial-gradient(420px circle at var(--x, 50%) var(--y, -40%), rgb(232 96 58 / 0.13), transparent 65%);
+  transition: border-color 0.3s;
+}
+.spotlight:hover {
+  border-color: rgb(232 96 58 / 0.5);
+}
+
 .caret {
   display: inline-block;
   width: 0.5ch;

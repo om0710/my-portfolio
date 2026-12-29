@@ -27,13 +27,13 @@ export function Hero() {
       <div className="pointer-events-none absolute bottom-0 left-1/2 h-[48%] -translate-x-1/2 md:left-[62%] md:h-[74%]">
         <div className="absolute left-1/2 top-0 aspect-square h-[80%] -translate-x-1/2 rounded-full bg-linear-to-br from-flame via-flame/50 to-transparent" />
         <Image
-          src="/om-portrait.png"
+          src="/om-portrait-blend.png"
           alt="Portrait of Om Bansal"
           width={1228}
           height={1176}
           preload
           sizes="(min-width: 768px) 700px, 440px"
-          className="relative h-full w-auto max-w-none drop-shadow-2xl"
+          className="relative h-full w-auto max-w-none"
         />
       </div>
 

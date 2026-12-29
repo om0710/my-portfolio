@@ -23,16 +23,16 @@ export function Hero() {
         </p>
       </div>
 
-      {/* Figure and disc */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 h-[52%] -translate-x-1/2 md:left-[60%] md:h-[82%]">
-        <div className="absolute left-1/2 top-[2%] aspect-square h-[62%] -translate-x-1/2 rounded-full bg-linear-to-br from-flame via-flame/50 to-transparent" />
+      {/* Portrait and disc */}
+      <div className="pointer-events-none absolute bottom-0 left-1/2 h-[48%] -translate-x-1/2 md:left-[62%] md:h-[74%]">
+        <div className="absolute left-1/2 top-0 aspect-square h-[80%] -translate-x-1/2 rounded-full bg-linear-to-br from-flame via-flame/50 to-transparent" />
         <Image
-          src="/om-cutout.png"
-          alt="Om Bansal standing with arms crossed"
-          width={194}
-          height={640}
+          src="/om-portrait.png"
+          alt="Portrait of Om Bansal"
+          width={1228}
+          height={1176}
           preload
-          unoptimized
+          sizes="(min-width: 768px) 700px, 440px"
           className="relative h-full w-auto max-w-none drop-shadow-2xl"
         />
       </div>

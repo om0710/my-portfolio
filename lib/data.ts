@@ -113,7 +113,8 @@ export const projects: Project[] = [
     description:
       "A study workspace for engineering students: hybrid vector and BM25 search over PDF and Word notes, private and shared libraries, and practice papers generated from past exam questions.",
     github: "https://github.com/om0710/prepz-workspace-",
-    image: "/projects/bu-prepz.jpg",
+    demo: "https://om123bansal-prepz-app.hf.space/",
+    image: "/projects/bu-prepz-login.jpg",
   },
   {
     title: "TravelPilot AI",

@@ -53,9 +53,9 @@ export function Work() {
                 {p.image && (
                   <Image
                     src={p.image}
-                    alt={`${p.title} home screen`}
-                    width={1004}
-                    height={678}
+                    alt={`${p.title} sign-in screen`}
+                    width={1600}
+                    height={959}
                     sizes="(min-width: 1152px) 1112px, 100vw"
                     className="h-auto w-full md:col-span-2"
                   />

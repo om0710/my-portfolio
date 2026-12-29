@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { personalInfo } from "@/lib/data";
 import { Magnetic } from "./Magnetic";
+import { NeuralField } from "./NeuralField";
 
 const trace = ["route(query)", "retrieve(docs)", "call_tool()", "answer()"];
 const headline = ["Agents", "that", "retrieve,", "reason", "and", "act"];
@@ -38,6 +39,8 @@ export function Hero() {
       }}
       className="relative flex min-h-[max(100svh,600px)] flex-col overflow-hidden bg-ink text-white md:h-svh"
     >
+      <NeuralField />
+
       <motion.div style={{ y: textY, opacity: textFade }} className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-24 md:pt-36 short:pt-20">
         <p className="intro-rise mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide" style={delay(0.1)}>
           <span className="size-2 bg-flame" />
@@ -59,8 +62,15 @@ export function Hero() {
             <span className="absolute inset-0 rounded-full bg-emerald-400 motion-safe:animate-ping" />
             <span className="relative size-2 rounded-full bg-emerald-400" />
           </span>
-          Open to internships
+          Open to remote Gen AI internships
         </p>
+        <a
+          href="#ask"
+          className="intro-rise mt-6 inline-flex items-center gap-3 border border-flame px-5 py-3 text-xs font-bold uppercase transition-colors hover:bg-flame short:mt-3 short:py-2"
+          style={delay(0.95)}
+        >
+          Ask my AI about me <span aria-hidden>↓</span>
+        </a>
       </motion.div>
 
       {/* Portrait and disc */}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
+import { FlowGraph } from "./FlowGraph";
 import { Reveal } from "./Reveal";
 
 function Links({ project }: { project: Project }) {
@@ -56,6 +57,7 @@ export function Work() {
                   <p className="mb-6 leading-relaxed text-mute">{p.description}</p>
                   <Links project={p} />
                 </div>
+                {p.flow && <FlowGraph flow={p.flow} label={p.title} />}
                 {p.image && (
                   <div className="overflow-hidden md:col-span-2">
                     <Image

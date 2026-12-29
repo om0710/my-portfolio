@@ -6,6 +6,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const links = [
+  { label: "Ask AI", href: "#ask" },
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Process", href: "#process" },

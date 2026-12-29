@@ -5,6 +5,8 @@ export interface Project {
   github: string;
   demo?: string;
   image?: string;
+  /** Pipeline drawn under the project: each inner list runs side by side */
+  flow?: { steps: string[][]; note?: string };
 }
 
 export interface EducationItem {
@@ -50,101 +52,84 @@ export const personalInfo = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Languages",
-    skills: [
-      { name: "Python" },
-      { name: "C++" },
-      { name: "SQL" }
-    ]
+    category: "GenAI",
+    skills: ["LangChain", "LangGraph", "Hybrid RAG", "AI Agents", "Tool Calling", "Prompt Engineering", "Embeddings", "LangSmith"].map((name) => ({ name })),
   },
   {
-    category: "Generative AI / LLMs",
-    skills: [
-      { name: "LangChain" },
-      { name: "LangGraph" },
-      { name: "RAG" },
-      { name: "Prompt Engineering" },
-      { name: "AI Agents" },
-      { name: "Tool Calling" },
-      { name: "Vector Databases" },
-      { name: "ChromaDB" },
-      { name: "Hugging Face" },
-      { name: "Sentence Transformers" }
-    ]
+    category: "Models & data",
+    skills: ["Groq", "Mistral AI", "Gemini", "Hugging Face", "Sentence Transformers", "ChromaDB", "PostgreSQL", "SQLite"].map((name) => ({ name })),
   },
   {
-    category: "APIs",
-    skills: [
-      { name: "Groq API" },
-      { name: "Google Gemini API" }
-    ]
+    category: "Engineering",
+    skills: ["Python", "SQL", "C++", "JavaScript", "FastAPI", "REST APIs", "Server-Sent Events", "React", "Streamlit", "Git", "Docker"].map((name) => ({ name })),
   },
-  {
-    category: "Frameworks & Libraries",
-    skills: [
-      { name: "LangChain" },
-      { name: "LangGraph" },
-      { name: "LangSmith" },
-      { name: "ChromaDB" }
-    ]
-  },
-  {
-    category: "Developer Tools",
-    skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "VS Code" }
-    ]
-  }
 ];
 
 export const projects: Project[] = [
   {
-    title: "LangGraph RAG Chatbot",
-    tech: ["LangGraph", "LangChain", "ChromaDB", "Groq", "SQLite", "Streamlit"],
-    description:
-      "An agent that answers from your uploaded PDFs and calls tools mid-conversation (calculator, Wikipedia, stocks), with persistent SQLite memory and streaming replies.",
-    github: "https://github.com/om0710/langgraph---chatbot-",
-    demo: "https://om123bansal-docpilot.static.hf.space/index.html",
-  },
-  {
     title: "BU Prepz",
-    tech: ["FastAPI", "LangGraph", "ChromaDB", "Groq"],
+    tech: ["FastAPI", "LangGraph", "ChromaDB", "BM25", "Groq", "SQLite"],
     description:
-      "A study workspace for engineering students: hybrid vector and BM25 search over PDF and Word notes, private and shared libraries, and practice papers generated from past exam questions.",
+      "AI study platform used by 50+ Bennett University students to search course notes, PDFs and past papers. Hybrid retrieval over a FastAPI backend with 60+ routes, Google sign-in, JWT auth and rate limiting.",
     github: "https://github.com/om0710/prepz-workspace-",
     demo: "https://om123bansal-prepz-app.hf.space/",
     image: "/projects/bu-prepz-login.jpg",
+    flow: {
+      steps: [["Question"], ["ChromaDB search", "BM25 search"], ["De-duplicate"], ["Groq LLM"]],
+    },
   },
   {
     title: "TravelPilot AI",
-    tech: ["LangGraph", "FastAPI", "React", "PostgreSQL", "Groq"],
+    tech: ["LangGraph", "FastAPI", "PostgreSQL", "React", "TypeScript"],
     description:
-      "A multi-agent travel planner. Flight and hotel agents run in parallel, an itinerary agent combines them, and progress streams to the browser as it happens.",
+      "Multi-agent travel planner. Flight and hotel agents run in parallel and feed an itinerary agent, progress streams to the browser over SSE, and threads persist with a PostgreSQL checkpointer.",
     github: "https://github.com/om0710/travelpilot-ai-multi-agent",
     demo: "https://travelpilot-ai-multi-agent.vercel.app",
+    flow: {
+      steps: [["Extractor"], ["Flight agent", "Hotel agent"], ["Itinerary agent"], ["Live stream"]],
+    },
   },
   {
-    title: "AI Voice Agent",
-    tech: ["LangGraph", "Groq", "Vapi AI", "FastAPI", "Streamlit", "SQLite"],
+    title: "Self-correcting RAG agent",
+    tech: ["LangGraph", "ChromaDB", "BM25", "Groq", "Streamlit"],
     description:
-      "A real-time voice agent that uses LangGraph state machines to keep track of a conversation across turns, with low-latency inference on Groq.",
+      "Rewrites the query, grades retrieved documents and checks that the answer is grounded before returning it. Has calculator, Wikipedia, stock price and time tools, with chat history in SQLite.",
+    github: "https://github.com/om0710/langgraph---chatbot-",
+    demo: "https://om123bansal-docpilot.static.hf.space/index.html",
+    flow: {
+      steps: [["Rewrite query"], ["Retrieve"], ["Grade documents"], ["Generate"], ["Grounded?"]],
+      note: "Unsupported answer? It is regenerated.",
+    },
+  },
+  {
+    title: "AI hiring workflow",
+    tech: ["LangGraph", "Groq", "Streamlit"],
+    description:
+      "Conditional routing that screens a resume, then schedules an interview, escalates to a recruiter or rejects.",
+    github: "https://github.com/om0710/recrutiment-workflow-",
+    flow: { steps: [["Resume"], ["Screen"], ["Interview", "Escalate", "Reject"]] },
+  },
+  {
+    title: "Hospital voice agent",
+    tech: ["Vapi AI", "FastAPI", "SQLAlchemy", "SQLite", "Streamlit"],
+    description:
+      "APIs that let a voice assistant book, cancel and list hospital appointments from natural conversation.",
     github: "https://github.com/om0710/AI-Voice-Agent",
   },
   {
-    title: "Recruitment AI Workflow",
-    tech: ["LangGraph", "LangChain", "Groq", "Streamlit"],
-    description:
-      "Specialised agents that parse and evaluate candidate information, taking the repetitive part out of screening.",
-    github: "https://github.com/om0710/recrutiment-workflow-",
-  },
-  {
-    title: "RAG Chatbot for PDF Q&A",
+    title: "RAG chatbot for PDF Q&A",
     tech: ["LangChain", "Gemini API", "ChromaDB", "Streamlit"],
     description:
       "Chunks and embeds PDFs into ChromaDB, then answers questions grounded in the retrieved passages.",
     github: "https://github.com/om0710/AI---RAG-CHATBOT",
   },
+];
+
+export const stats = [
+  { value: 50, suffix: "+", label: "students using BU Prepz" },
+  { value: 60, suffix: "+", label: "API routes in its backend" },
+  { value: 6, suffix: "", label: "AI projects on GitHub" },
+  { value: 3, suffix: "", label: "apps you can try live" },
 ];
 
 /** How an agent gets built, in order. */

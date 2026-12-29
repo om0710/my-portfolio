@@ -4,7 +4,7 @@ export interface Project {
   tech: string[];
   github: string;
   demo?: string;
-  isFeatured?: boolean;
+  image?: string;
 }
 
 export interface EducationItem {
@@ -32,7 +32,7 @@ export const personalInfo = {
   tagline: "AI/ML undergraduate building LLM-powered agents, RAG pipelines, and production-grade Generative AI applications.",
   bio: "AI/ML undergraduate specializing in Generative AI engineering — building LLM-powered agents, RAG pipelines, and multi-agent workflows with LangChain, LangGraph, and LangSmith. Experienced integrating LLM APIs (Groq, Google Gemini), designing tool-calling agents, and shipping deployed Python applications end-to-end. Seeking an AI/ML or Software Engineering internship to build production-grade, intelligent systems.",
   stats: [
-    { label: "AI Projects Shipped", value: "4+" },
+    { label: "AI projects", value: "6" },
     { label: "B.Tech Year", value: "3rd Year" },
     { label: "Specialization", value: "LangChain & LangGraph" }
   ],
@@ -44,7 +44,8 @@ export const personalInfo = {
     phoneRaw: "7828129015",
     emailRaw: "ombansal221@gmail.com",
     location: "India"
-  }
+  },
+  resume: "/Om_Bansal_Resume.pdf"
 };
 
 export const skillGroups: SkillGroup[] = [
@@ -99,31 +100,70 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    title: "LangGraph RAG Chatbot",
+    tech: ["LangGraph", "LangChain", "ChromaDB", "Groq", "SQLite", "Streamlit"],
+    description:
+      "An agent that answers from your uploaded PDFs and calls tools mid-conversation (calculator, Wikipedia, stocks), with persistent SQLite memory and streaming replies.",
+    github: "https://github.com/om0710/langgraph---chatbot-",
+    demo: "https://om123bansal-docpilot.static.hf.space/index.html",
+  },
+  {
+    title: "BU Prepz",
+    tech: ["FastAPI", "LangGraph", "ChromaDB", "Groq"],
+    description:
+      "A study workspace for engineering students: hybrid vector and BM25 search over PDF and Word notes, private and shared libraries, and practice papers generated from past exam questions.",
+    github: "https://github.com/om0710/prepz-workspace-",
+    image: "/projects/bu-prepz.jpg",
+  },
+  {
+    title: "TravelPilot AI",
+    tech: ["LangGraph", "FastAPI", "React", "PostgreSQL", "Groq"],
+    description:
+      "A multi-agent travel planner. Flight and hotel agents run in parallel, an itinerary agent combines them, and progress streams to the browser as it happens.",
+    github: "https://github.com/om0710/travelpilot-ai-multi-agent",
+    demo: "https://travelpilot-ai-multi-agent.vercel.app",
+  },
+  {
     title: "AI Voice Agent",
-    tech: ["FastAPI", "Vapi AI", "Streamlit", "SQLite"],
-    description: "Architected a real-time conversational voice agent using LangGraph state machines to manage multi-turn dialogue flow and context across turns. Integrated Groq-hosted LLMs for low-latency inference and deployed a responsive Streamlit interface for live voice interaction.",
-    github: "https://lnkd.in/gCUYiamh"
+    tech: ["LangGraph", "Groq", "Vapi AI", "FastAPI", "Streamlit", "SQLite"],
+    description:
+      "A real-time voice agent that uses LangGraph state machines to keep track of a conversation across turns, with low-latency inference on Groq.",
+    github: "https://github.com/om0710/AI-Voice-Agent",
   },
   {
     title: "Recruitment AI Workflow",
     tech: ["LangGraph", "LangChain", "Groq", "Streamlit"],
-    description: "Built a multi-agent recruitment automation pipeline in LangGraph, coordinating specialized agents to parse and evaluate candidate information. Streamlined candidate screening by automating repetitive recruitment tasks, cutting manual review effort across the pipeline.",
-    github: "https://lnkd.in/grnnuaFv"
-  },
-  {
-    title: "LangGraph RAG Chatbot with Tool Calling",
-    tech: ["LangGraph", "LangChain", "ChromaDB", "Groq", "SQLite", "Streamlit"],
-    description: "Designed an agentic chatbot combining Retrieval-Augmented Generation (RAG) with dynamic tool-calling and persistent SQLite memory. Orchestrated LangGraph state machines to manage multi-turn conversations, retrieve context from uploaded PDFs, and invoke external tools (calculator, Wikipedia, stocks) with real-time streaming responses.",
-    github: "https://lnkd.in/gQ5DZz78",
-    demo: "https://lnkd.in/gJzZNfJA",
-    isFeatured: true
+    description:
+      "Specialised agents that parse and evaluate candidate information, taking the repetitive part out of screening.",
+    github: "https://github.com/om0710/recrutiment-workflow-",
   },
   {
     title: "RAG Chatbot for PDF Q&A",
-    tech: ["LangChain", "Google Gemini API", "ChromaDB", "Streamlit"],
-    description: "Developed a Retrieval-Augmented Generation chatbot that answers questions from uploaded PDFs using semantic search over vector embeddings. Implemented document chunking and embedding storage in ChromaDB, integrated with the Google Gemini API for accurate, context-grounded responses.",
-    github: "https://lnkd.in/gRAHPv9H"
-  }
+    tech: ["LangChain", "Gemini API", "ChromaDB", "Streamlit"],
+    description:
+      "Chunks and embeds PDFs into ChromaDB, then answers questions grounded in the retrieved passages.",
+    github: "https://github.com/om0710/AI---RAG-CHATBOT",
+  },
+];
+
+/** How an agent gets built, in order. */
+export const processSteps = [
+  {
+    title: "Frame the task",
+    text: "Decide what the agent has to answer or do, what it may touch, and what a good result looks like before writing a prompt.",
+  },
+  {
+    title: "Ground it",
+    text: "Chunk, embed and index the source material so answers come from retrieved passages, not from the model's memory.",
+  },
+  {
+    title: "Orchestrate",
+    text: "Lay the flow out as a LangGraph state machine: routing, tool calls, parallel agents and memory, each as an explicit step.",
+  },
+  {
+    title: "Ship and trace",
+    text: "Put it behind a real interface, deploy it, and follow runs in LangSmith to find where it goes wrong.",
+  },
 ];
 
 export const education: EducationItem[] = [
@@ -156,10 +196,4 @@ export const leadership: LeadershipItem[] = [
     organization: "Mobilon Club, Bennett University",
     description: "Contributed to multimedia content production."
   }
-];
-
-export const achievements: string[] = [
-  "Built and deployed multiple end-to-end Generative AI applications using LangChain and LangGraph.",
-  "Deployed live AI applications to Streamlit Cloud with fully functioning production interfaces.",
-  "Proficient in Git/GitHub-based version control and deployment workflows."
 ];

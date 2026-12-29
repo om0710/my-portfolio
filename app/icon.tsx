@@ -1,7 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-
 export const size = {
   width: 32,
   height: 32,
@@ -14,7 +12,7 @@ export default function Icon() {
       <div
         style={{
           fontSize: 16,
-          background: "linear-gradient(135deg, #4f46e5 0%, #22d3ee 100%)",
+          background: "#e8603a",
           width: "100%",
           height: "100%",
           display: "flex",

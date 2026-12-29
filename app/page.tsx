@@ -1,31 +1,25 @@
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { Skills } from "@/components/Skills";
-import { Projects } from "@/components/Projects";
-import { Education } from "@/components/Education";
-import { Leadership } from "@/components/Leadership";
-import { Achievements } from "@/components/Achievements";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
-import { ScrollToTop } from "@/components/ScrollToTop";
+import { Hero } from "@/components/Hero";
+import { Navbar } from "@/components/Navbar";
+import { Process } from "@/components/Process";
+import { Stack } from "@/components/Stack";
+import { Work } from "@/components/Work";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="flex-grow">
+      <main>
         <Hero />
         <About />
-        <Skills />
-        <Projects />
-        <Education />
-        <Leadership />
-        <Achievements />
+        <Work />
+        <Process />
+        <Stack />
         <Contact />
       </main>
       <Footer />
-      <ScrollToTop />
     </>
   );
 }

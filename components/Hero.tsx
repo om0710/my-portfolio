@@ -1,201 +1,75 @@
-"use client";
-
-import { useState, useEffect } from "react";
+import Image from "next/image";
 import { personalInfo } from "@/lib/data";
-import { Github, Linkedin, Mail, ArrowRight, Download } from "lucide-react";
-import { motion } from "framer-motion";
+
+const trace = ["route(query)", "retrieve(docs)", "call_tool()", "answer()"];
 
 export function Hero() {
-  const roles = personalInfo.titleRoles;
-  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    const role = roles[currentRoleIndex];
-    // Faster typewriter effect for responsive feel
-    const typingSpeed = isDeleting ? 30 : 60;
-
-    if (!isDeleting && currentText === role) {
-      // Pause on completed word
-      timer = setTimeout(() => setIsDeleting(true), 2500);
-    } else if (isDeleting && currentText === "") {
-      setIsDeleting(false);
-      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-    } else {
-      timer = setTimeout(() => {
-        setCurrentText(
-          isDeleting
-            ? role.substring(0, currentText.length - 1)
-            : role.substring(0, currentText.length + 1)
-        );
-      }, typingSpeed);
-    }
-
-    return () => clearTimeout(timer);
-  }, [currentText, isDeleting, currentRoleIndex, roles]);
-
-  const handleScrollTo = (e: React.MouseEvent<HTMLButtonElement>, targetId: string) => {
-    e.preventDefault();
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20"
+      id="top"
+      className="relative flex min-h-[max(100svh,680px)] flex-col overflow-hidden bg-ink text-white md:h-svh"
     >
-      {/* Grid Pattern Background overlay */}
-      <div className="absolute inset-0 grid-bg opacity-30 dark:opacity-10 z-0 pointer-events-none" />
-
-      {/* Animated Gradient Blob 1 */}
-      <motion.div
-        animate={{
-          x: [0, 60, -30, 0],
-          y: [0, -40, 50, 0],
-          scale: [1, 1.15, 0.9, 1],
-        }}
-        transition={{
-          duration: 15,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute top-[15%] left-[10%] w-[250px] md:w-[350px] h-[250px] md:h-[350px] bg-primary/10 dark:bg-primary/20 rounded-full blur-[80px] md:blur-[110px] pointer-events-none"
-      />
-
-      {/* Animated Gradient Blob 2 */}
-      <motion.div
-        animate={{
-          x: [0, -50, 40, 0],
-          y: [0, 50, -30, 0],
-          scale: [1, 0.85, 1.1, 1],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute bottom-[20%] right-[10%] w-[300px] md:w-[400px] h-[300px] md:h-[400px] bg-accent/10 dark:bg-accent/20 rounded-full blur-[90px] md:blur-[120px] pointer-events-none"
-      />
-
-      {/* Main Content */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 relative">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-block px-3 py-1 text-xs font-semibold tracking-wider text-primary bg-primary-glow border border-primary/20 rounded-full mb-4">
-            Available for Internships
-          </span>
-        </motion.div>
-
-        {/* Name Header */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tight font-heading mb-4"
-        >
-          <span className="bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-transparent">
-            {personalInfo.name}
-          </span>
-        </motion.h1>
-
-        {/* Typewriter Subtitle */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="h-10 sm:h-12 text-xl sm:text-2xl md:text-3xl font-semibold text-muted-foreground mb-6"
-        >
-          <span>I am a </span>
-          <span className="text-primary font-bold typewriter-cursor">
-            {currentText}
-          </span>
-        </motion.div>
-
-        {/* Supporting description */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed font-light"
-        >
-          {personalInfo.tagline}
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-        >
-          <button
-            onClick={(e) => handleScrollTo(e, "projects")}
-            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 font-semibold text-white bg-gradient-to-r from-primary to-accent hover:opacity-95 rounded-xl shadow-lg hover:shadow-primary/20 transition-all duration-200 group cursor-pointer"
-          >
-            View Projects
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </button>
-          
-          <button
-            onClick={(e) => handleScrollTo(e, "contact")}
-            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 font-semibold border border-border hover:bg-secondary rounded-xl transition-all duration-200 cursor-pointer"
-          >
-            Get In Touch
-          </button>
-        </motion.div>
-
-        {/* Social Links Row */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex items-center justify-center gap-6"
-        >
-          <a
-            href={personalInfo.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-all hover:scale-105"
-            aria-label="GitHub Profile"
-          >
-            <Github size={20} />
-          </a>
-          <a
-            href={personalInfo.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-all hover:scale-105"
-            aria-label="LinkedIn Profile"
-          >
-            <Linkedin size={20} />
-          </a>
-          <a
-            href={personalInfo.socials.email}
-            className="p-3 border border-border rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-all hover:scale-105"
-            aria-label="Email Contact"
-          >
-            <Mail size={20} />
-          </a>
-        </motion.div>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-28 md:pt-36">
+        <p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide">
+          <span className="size-2 bg-flame" />
+          AI/ML &amp; Generative AI engineer
+        </p>
+        <h1 className="display max-w-xl text-[clamp(2.75rem,6vw,5.25rem)]">
+          Agents <span className="text-white/25">that retrieve, reason and act</span>
+        </h1>
+        <p className="mt-5 flex items-center gap-2 text-sm text-white/70">
+          <span className="size-2 rounded-full bg-emerald-400" />
+          Open to internships
+        </p>
       </div>
 
-      {/* Decorative absolute element at bottom to point scroll */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 hidden md:block">
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full flex justify-center p-1"
+      {/* Figure and disc */}
+      <div className="pointer-events-none absolute bottom-0 left-1/2 h-[52%] -translate-x-1/2 md:left-[60%] md:h-[82%]">
+        <div className="absolute left-1/2 top-[2%] aspect-square h-[62%] -translate-x-1/2 rounded-full bg-linear-to-br from-flame via-flame/50 to-transparent" />
+        <Image
+          src="/om-cutout.png"
+          alt="Om Bansal standing with arms crossed"
+          width={194}
+          height={640}
+          preload
+          unoptimized
+          className="relative h-full w-auto max-w-none drop-shadow-2xl"
+        />
+      </div>
+
+      {/* Example agent run */}
+      <div
+        aria-hidden
+        className="absolute right-[max(1.25rem,calc(50%-36rem))] top-1/3 z-10 hidden w-48 font-mono text-xs lg:block"
+      >
+        <p className="mb-3 text-white/45">agent.graph</p>
+        <ol className="space-y-1">
+          {trace.map((t, i) => (
+            <li
+              key={t}
+              className="trace-step border-l-2 border-transparent py-1 pl-3"
+              style={{ animationDelay: `${i * 1.5}s` }}
+            >
+              {t}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* Giant name, sliced by the next section */}
+      <div className="relative z-20 mt-auto">
+        <p
+          aria-hidden
+          className="display pointer-events-none -mb-[0.13em] whitespace-nowrap text-center text-[21vw] leading-[0.8]"
         >
-          <div className="w-1.5 h-3 bg-primary rounded-full" />
-        </motion.div>
+          Om Bansal
+        </p>
+        <a
+          href={personalInfo.socials.email}
+          className="absolute bottom-[68%] left-[18%] grid size-20 place-items-center rounded-full bg-flame text-center text-[11px] font-bold uppercase transition-transform hover:scale-110 md:left-[42%] md:size-28 md:text-xs"
+        >
+          Hire me now
+        </a>
       </div>
     </section>
   );

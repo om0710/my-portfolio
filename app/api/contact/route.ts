@@ -5,12 +5,16 @@ export async function POST(request: Request) {
     const { name, email, message } = await request.json();
 
     // Basic Validation
-    if (!name || !email || !message) {
+    if (![name, email, message].every((v) => typeof v === "string" && v.trim())) {
       return NextResponse.json(
         { error: "Name, email, and message are required fields." },
         { status: 400 }
       );
     }
+
+    // Visitor input goes into an HTML email, so it has to be escaped
+    const escapeHtml = (v: string) =>
+      v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
     const apiKey = process.env.RESEND_API_KEY;
 
@@ -37,10 +41,10 @@ export async function POST(request: Request) {
         html: `
           <div style="font-family: sans-serif; padding: 20px; color: #333;">
             <h2>New Contact Message</h2>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
             <p><strong>Message:</strong></p>
-            <div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${message}</div>
+            <div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${escapeHtml(message)}</div>
           </div>
         `,
       }),
@@ -56,10 +60,10 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true }, { status: 200 });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Contact Form API Error:", error);
     return NextResponse.json(
-      { success: false, useFallback: true, error: error.message || "Server Error" },
+      { success: false, useFallback: true, error: "Server error" },
       { status: 200 }
     );
   }

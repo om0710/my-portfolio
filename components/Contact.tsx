@@ -6,6 +6,8 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as z from "zod";
 import { personalInfo } from "@/lib/data";
+import { Magnetic } from "./Magnetic";
+import { Reveal } from "./Reveal";
 
 const schema = z.object({
   name: z.string().min(2, "Enter at least 2 characters."),
@@ -62,13 +64,23 @@ export function Contact() {
   return (
     <section id="contact" className="border-t border-black/10 pb-24 pt-20">
       <div className="relative px-5 text-center">
-        <h2 className="display text-[clamp(3.75rem,14vw,12rem)]">Let&apos;s talk now</h2>
-        <a
-          href={personalInfo.socials.phone}
-          className="absolute -top-16 left-1/2 grid size-20 -translate-x-1/2 place-items-center rounded-full bg-flame text-xs font-bold uppercase text-white transition-transform hover:scale-110 md:-top-8 md:size-28"
-        >
-          Book a call
-        </a>
+        <h2 className="display flex flex-wrap justify-center gap-x-[0.22em] text-[clamp(3.75rem,14vw,12rem)]">
+          {["Let's", "talk", "now"].map((word, i) => (
+            <Reveal key={word} delay={i * 120}>
+              {word}
+            </Reveal>
+          ))}
+        </h2>
+        <div className="absolute -top-16 left-1/2 -translate-x-1/2 md:-top-8">
+          <Magnetic>
+            <a
+              href={personalInfo.socials.phone}
+              className="grid size-20 place-items-center rounded-full bg-flame text-xs font-bold uppercase text-white transition-transform hover:scale-110 md:size-28"
+            >
+              Book a call
+            </a>
+          </Magnetic>
+        </div>
       </div>
 
       <div className="mx-auto mt-16 grid max-w-6xl gap-14 px-5 md:grid-cols-[1fr_1.3fr]">

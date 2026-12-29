@@ -32,6 +32,9 @@ body {
   outline-offset: 3px;
 }
 
+/* Short screens (landscape phones, small laptops) */
+@custom-variant short (@media (max-height: 700px));
+
 /* Condensed, heavy display type */
 .display {
   font-family: var(--font-display);
@@ -48,6 +51,12 @@ body {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.from-left {
+    transform: translateX(-60px);
+  }
+  .reveal.from-right {
+    transform: translateX(60px);
   }
   .reveal.is-visible {
     opacity: 1;
@@ -76,6 +85,53 @@ body {
   .trace-step {
     opacity: 0.45;
     animation: step 6s infinite;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(32px); }
+}
+
+@keyframes word {
+  from { transform: translateY(110%); }
+}
+
+@keyframes letter {
+  from { opacity: 0; transform: translateY(0.45em) rotate(6deg); }
+}
+
+@keyframes pop {
+  from { opacity: 0; scale: 0.4; }
+}
+
+@keyframes orbit {
+  to { rotate: 360deg; }
+}
+
+@keyframes cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Entrance and ambient motion, pure CSS so content never depends on scripts */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .intro-word { animation: word 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .intro-letter { animation: letter 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+  .intro-pop { animation: pop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards; }
+  .orbit { animation: orbit 24s linear infinite; }
+  .scroll-cue { animation: cue 2s ease-in-out infinite; }
+  .marquee-reverse { animation: marquee 50s linear infinite reverse; }
+
+  .stagger > * {
+    transition: opacity 0.5s ease, translate 0.5s ease, background-color 0.2s, color 0.2s;
+    transition-delay: calc(var(--i) * 45ms), calc(var(--i) * 45ms), 0s, 0s;
+  }
+  .reveal:not(.is-visible) .stagger > * {
+    opacity: 0;
+    translate: 0 16px;
   }
 }
 

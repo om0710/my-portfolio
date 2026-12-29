@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { education, leadership, personalInfo } from "@/lib/data";
 import { Reveal } from "./Reveal";
+import { ScrollWords } from "./ScrollWords";
 
 const rows = [
   { place: education[0].institution, role: "B.Tech CSE, AI & ML", note: education[0].duration },
@@ -24,13 +25,10 @@ export function About() {
   return (
     <section id="about" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5">
-        <Reveal>
-          <h2 className="display max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] text-ghost">
-            <span className="mr-3 inline-block size-4 rounded-full border-[3px] border-flame align-middle" />
-            <span className="text-ink">Building</span> LLM agents, RAG pipelines and multi-agent
-            workflows that ship as working applications.
-          </h2>
-        </Reveal>
+        <ScrollWords
+          className="display max-w-4xl text-[clamp(2.25rem,5.5vw,4.5rem)] text-ghost"
+          text="Building LLM agents, RAG pipelines and multi-agent workflows that ship as working applications."
+        />
 
         <div className="mt-16 grid gap-14 md:grid-cols-2">
           <Reveal>
@@ -51,13 +49,14 @@ export function About() {
             </a>
           </Reveal>
 
-          <Reveal>
+          <Reveal delay={150}>
             <Tag>Experience &amp; education</Tag>
-            <ul>
-              {rows.map((r) => (
+            <ul className="stagger">
+              {rows.map((r, i) => (
                 <li
                   key={r.place}
-                  className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-black/10 py-4 text-sm sm:grid-cols-[10rem_1fr_auto]"
+                  style={{ "--i": i } as React.CSSProperties}
+                  className="grid grid-cols-[1fr_auto] gap-x-4 border-b border-black/10 py-4 text-sm hover:bg-flame/5 sm:grid-cols-[10rem_1fr_auto]"
                 >
                   <span className="text-mute">{r.place}</span>
                   <span className="order-last font-medium sm:order-none">{r.role}</span>

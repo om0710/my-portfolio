@@ -41,9 +41,15 @@ export function Work() {
         <ul className="mt-12 border-t border-black/15">
           {projects.map((p) => (
             <li key={p.title} className="border-b border-black/15">
-              <Reveal className="grid gap-6 py-10 md:grid-cols-[1.1fr_1fr] md:gap-12">
+              <Reveal className="group relative grid gap-6 py-10 md:grid-cols-[1.1fr_1fr] md:gap-12">
+                <span
+                  aria-hidden
+                  className="absolute -top-px left-0 h-0.5 w-0 bg-flame transition-[width] duration-500 group-hover:w-full"
+                />
                 <div>
-                  <h3 className="display text-4xl md:text-5xl">{p.title}</h3>
+                  <h3 className="display text-4xl transition-[translate,color] duration-300 group-hover:translate-x-3 group-hover:text-flame md:text-5xl">
+                    {p.title}
+                  </h3>
                   <p className="mt-4 text-xs font-medium text-mute">{p.tech.join(" / ")}</p>
                 </div>
                 <div>
@@ -51,14 +57,16 @@ export function Work() {
                   <Links project={p} />
                 </div>
                 {p.image && (
-                  <Image
-                    src={p.image}
-                    alt={`${p.title} sign-in screen`}
-                    width={1600}
-                    height={959}
-                    sizes="(min-width: 1152px) 1112px, 100vw"
-                    className="h-auto w-full md:col-span-2"
-                  />
+                  <div className="overflow-hidden md:col-span-2">
+                    <Image
+                      src={p.image}
+                      alt={`${p.title} sign-in screen`}
+                      width={1600}
+                      height={959}
+                      sizes="(min-width: 1152px) 1112px, 100vw"
+                      className="h-auto w-full transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
                 )}
               </Reveal>
             </li>

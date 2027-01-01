@@ -5,6 +5,9 @@ export interface Project {
   github: string;
   demo?: string;
   image?: string;
+  imageAlt?: string;
+  imageSize?: [width: number, height: number];
+  flagship?: boolean;
   /** Pipeline drawn under the project: each inner list runs side by side */
   flow?: { steps: string[][]; note?: string };
 }
@@ -34,7 +37,7 @@ export const personalInfo = {
   tagline: "AI/ML undergraduate building LLM-powered agents, RAG pipelines, and production-grade Generative AI applications.",
   bio: "AI/ML undergraduate specializing in Generative AI engineering — building LLM-powered agents, RAG pipelines, and multi-agent workflows with LangChain, LangGraph, and LangSmith. Experienced integrating LLM APIs (Groq, Google Gemini), designing tool-calling agents, and shipping deployed Python applications end-to-end. Seeking an AI/ML or Software Engineering internship to build production-grade, intelligent systems.",
   stats: [
-    { label: "AI projects", value: "6" },
+    { label: "AI projects", value: "7" },
     { label: "B.Tech Year", value: "3rd Year" },
     { label: "Specialization", value: "LangChain & LangGraph" }
   ],
@@ -67,6 +70,18 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    title: "AuditMind AI",
+    flagship: true,
+    tech: ["LangGraph", "FastAPI", "PostgreSQL", "pgvector", "Neo4j", "Next.js"],
+    description:
+      "Multi-agent audit investigation platform for manufacturing procurement. 13 rules flag suspicious bills and payments, specialist agents collect proof, code works out the money and a person decides. Demo runs on made-up data with the language model switched off.",
+    github: "https://github.com/om0710/auditmind-ai",
+    demo: "https://auditmind-demo.vercel.app",
+    image: "/projects/auditmind-workflow.png",
+    imageAlt: "AuditMind AI workflow, from documents and rules through agents to a human decision",
+    imageSize: [1600, 900],
+  },
+  {
     title: "BU Prepz",
     tech: ["FastAPI", "LangGraph", "ChromaDB", "BM25", "Groq", "SQLite"],
     description:
@@ -74,6 +89,7 @@ export const projects: Project[] = [
     github: "https://github.com/om0710/prepz-workspace-",
     demo: "https://om123bansal-prepz-app.hf.space/",
     image: "/projects/bu-prepz-login.jpg",
+    imageAlt: "BU Prepz sign-in screen",
     flow: {
       steps: [["Question"], ["ChromaDB search", "BM25 search"], ["De-duplicate"], ["Groq LLM"]],
     },
@@ -128,8 +144,8 @@ export const projects: Project[] = [
 export const stats = [
   { value: 50, suffix: "+", label: "students using BU Prepz" },
   { value: 60, suffix: "+", label: "API routes in its backend" },
-  { value: 6, suffix: "", label: "AI projects on GitHub" },
-  { value: 3, suffix: "", label: "apps you can try live" },
+  { value: 7, suffix: "", label: "AI projects on GitHub" },
+  { value: 4, suffix: "", label: "apps you can try live" },
 ];
 
 /** How an agent gets built, in order. */

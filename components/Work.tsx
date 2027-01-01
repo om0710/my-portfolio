@@ -48,6 +48,11 @@ export function Work() {
                   className="absolute -top-px left-0 h-0.5 w-0 bg-flame transition-[width] duration-500 group-hover:w-full"
                 />
                 <div>
+                  {p.flagship && (
+                    <p className="mb-3 inline-block bg-flame px-3 py-1 text-xs font-bold uppercase text-white">
+                      Flagship project
+                    </p>
+                  )}
                   <h3 className="display text-4xl transition-[translate,color] duration-300 group-hover:translate-x-3 group-hover:text-flame md:text-5xl">
                     {p.title}
                   </h3>
@@ -62,9 +67,9 @@ export function Work() {
                   <div className="overflow-hidden md:col-span-2">
                     <Image
                       src={p.image}
-                      alt={`${p.title} sign-in screen`}
-                      width={1600}
-                      height={959}
+                      alt={p.imageAlt ?? p.title}
+                      width={p.imageSize?.[0] ?? 1600}
+                      height={p.imageSize?.[1] ?? 959}
                       sizes="(min-width: 1152px) 1112px, 100vw"
                       className="h-auto w-full transition-transform duration-700 group-hover:scale-105"
                     />
